@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Ícones - Quadrados</title>
+	<style>
+		:root{--size:140px;--gap:20px}
+		body{font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f5f7fb}
+		.container{display:flex;gap:var(--gap);align-items:center}
+		.icon-box{width:var(--size);height:var(--size);background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(20,30,60,0.08);transition:transform .18s,box-shadow .18s}
+		.icon-box:hover{transform:translateY(-6px);box-shadow:0 12px 24px rgba(20,30,60,0.12)}
+		.icon-box.active{outline:3px solid #2563EB;transform:translateY(-8px)}
+		.icon-box svg{width:64px;height:64px;display:block}
+		.label{margin-top:12px;text-align:center;color:#334155;font-size:14px}
+		.stack{display:flex;flex-direction:column;align-items:center}
+	</style>
+</head>
+<body>
+	<div class="container">
+		<!-- Instagram-like -->
+		<div class="stack">
+			<div class="icon-box" aria-label="Instagram">
+				<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+					<defs>
+						<linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+							<stop offset="0" stop-color="#feda75"/>
+							<stop offset="0.4" stop-color="#fa7e1e"/>
+							<stop offset="0.7" stop-color="#d62976"/>
+							<stop offset="1" stop-color="#962fbf"/>
+						</linearGradient>
+					</defs>
+					<rect x="32" y="32" width="448" height="448" rx="96" fill="url(#g1)"/>
+					<circle cx="256" cy="256" r="96" fill="#fff" opacity="0.95"/>
+					<circle cx="256" cy="256" r="64" fill="transparent" stroke="url(#g1)" stroke-width="24"/>
+					<circle cx="370" cy="142" r="18" fill="#fff"/>
+				</svg>
+			</div>
+			<div class="label">Instagram</div>
+		</div>
+
+		<!-- Twitter-like -->
+		<div class="stack">
+			<div class="icon-box" aria-label="Twitter">
+				<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+					<path fill="#1DA1F2" d="M23 4.6c-.8.4-1.6.6-2.4.8.9-.6 1.6-1.5 1.9-2.6-.9.6-1.8 1-2.8 1.2C18.5 3 17.2 2.5 15.8 2.5c-2.5 0-4.4 2-4.4 4.4 0 .3 0 .6.1.9C7.7 7.6 4.1 5.8 1.7 3.1c-.3.6-.5 1.3-.5 2 0 1.5.8 2.7 1.9 3.4-.7 0-1.3-.2-1.9-.5 0 2.1 1.5 3.8 3.4 4.2-.4.1-.9.2-1.3.2-.3 0-.6 0-.9-.1.6 2 2.3 3.5 4.3 3.6C6 18 4.3 18.6 2.5 18.6c-.2 0-.5 0-.7 0 1.9 1.2 4.2 2 6.7 2 8 0 12.4-6.6 12.4-12.3v-.6c.9-.7 1.6-1.4 2.2-2.3-.8.4-1.7.6-2.6.7z"/>
+				</svg>
+			</div>
+			<div class="label">Twitter</div>
+		</div>
+
+		<!-- YouTube-like -->
+		<div class="stack">
+			<div class="icon-box" aria-label="YouTube">
+				<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+					<path fill="#FF0000" d="M23.5 6.2s-.2-1.7-.8-2.4c-.8-.9-1.7-.9-2.1-1-2.9-.2-7.3-.2-7.3-.2h-.1s-4.4 0-7.3.2c-.4 0-1.3.1-2.1 1C.7 4.5.5 6.2.5 6.2S.3 8 .3 9.8v.4c0 1.8.2 3.6.2 3.6s.2 1.7.8 2.4c.8.9 1.9.9 2.4 1 1.8.2 7.6.2 7.6.2s4.4 0 7.3-.2c.4 0 1.3-.1 2.1-1 .5-.7.7-2.4.7-2.4s.2-1.8.2-3.6v-.4c0-1.8-.2-3.6-.2-3.6z"/>
+					<polygon fill="#fff" points="10,15 15,12 10,9"/>
+				</svg>
+			</div>
+			<div class="label">YouTube</div>
+		</div>
+	</div>
+
+	<!-- área que mostra o ícone selecionado -->
+	<div id="selectedName" class="label" aria-live="polite"></div>
+
+	<script>
+		// comportamento interativo: clique/tecla para selecionar um quadrado
+		(function(){
+			const boxes = document.querySelectorAll('.icon-box');
+			const selectedName = document.getElementById('selectedName');
+			if(!boxes.length) return;
+
+			function setActive(box){
+				boxes.forEach(b=>b.classList.toggle('active', b===box));
+				const name = box.getAttribute('aria-label') || 'Selecionado';
+				selectedName.textContent = name;
+			}
+
+			boxes.forEach(box=>{
+				box.tabIndex = 0; // tornar focável
+				box.addEventListener('click', ()=> setActive(box));
+				box.addEventListener('keydown', e=>{
+					if(e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setActive(box); }
+				});
+			});
+
+			// definir primeiro como selecionado por padrão
+			setActive(boxes[0]);
+		})();
+	</script>
+</body>
+</html>

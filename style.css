@@ -1,0 +1,61 @@
+/* Layout básico */
+body{
+	font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	margin: 16px;
+	color: #222;
+}
+
+/* Grade de ícones */
+.icon-grid{
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+	gap: 12px;
+	max-width: 640px;
+}
+
+/* Caixa de ícone */
+.icon-box{
+	width: 80px;
+	height: 80px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	border: 2px solid #ddd;
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+	user-select: none;
+	transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
+.icon-box img{
+	max-width: 68%;
+	max-height: 68%;
+	display: block;
+}
+
+.icon-box:focus-visible{
+	outline: none;
+	box-shadow: 0 0 0 4px rgba(41, 128, 255, 0.15);
+}
+
+/* Estado ativo */
+.icon-box.active{
+	border-color: #1e6ed8;
+	background: #eaf4ff;
+	box-shadow: 0 6px 12px rgba(30,110,216,0.12);
+}
+
+/* Rótulo que mostra o nome selecionado */
+.label#selectedName{
+	margin-top: 12px;
+	font-weight: 600;
+	color: #0b3a66;
+}
+
+/* Pequenas melhorias responsivas */
+@media (max-width: 420px){
+	.icon-grid{grid-template-columns: repeat(3, 1fr)}
+	.icon-box{width:64px;height:64px}
+}
+
